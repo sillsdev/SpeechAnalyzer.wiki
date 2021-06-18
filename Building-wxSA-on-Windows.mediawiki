@@ -1,0 +1,78 @@
+<p>There is an MS Makefile (for use with NMAKE and Visual Studio) called <code>Makefile.vc</code>. It is intended to be very similar to the Unix Makefile, so that the two can be kept in sync.</p>
+
+<p>It can be run using <code>nmake -f Makefile.vc</code>, although the expectation is that it will be used as part of an &ldquo;external build&rdquo; project with Visual Studio. Instructions for setting this up are given below.</p>
+
+ <p>The makefile makes use of the wx recommendation to have an environment variable called WXWIN that contains the path of the directory where wx is downloaded and built. This enables the makefile to be independent of the specific location of wx. SA also uses a library called libsndfile, and this should get similar treatment (ie a variable called SNDFILE that is used in the makefile).</p>
+
+<p>Eventually, it would best to create a Bakefile-based build system, but this will take time to develop.</p>
+
+<p>These are the steps needed to set up and build SA on Windows:</p>
+
+<h2>Download and build wxWidgets</h2>
+
+    <ol>
+      <li>Check out <code>http://svn.wxwidgets.org/svn/wx/wxWidgets/tags/WX_2_8_7</code> to <code>C:\wx</code></li>
+      <li>Copy <code>include\wx\msw\setup0.h</code> to <code>include\wx\msw\setup.h</code></li>
+      <li>Edit <code>build\msw\config.vc</code> and set:
+        <ol type="a">
+          <li>BUILD = debug</li>
+          <li>SHARED = 1</li>
+          <li>UNICODE = 1</li>
+        </ol></li>
+      <li>In a command prompt:
+        <ol type="a">
+          <li>vcvars32</li>
+          <li>cd build\msw</li>
+          <li>nmake -f makefile.vc &gt;make.out 2&gt;&amp;1</li>
+        </ol>
+      </li>
+      <li>Add <code>WXWIN=</code>... to the environment</li>
+    </ol>
+
+<p><b>Note:</b> This uses svn and make, but using a zip/setup.exe and a VS project build also works. The two are fully compatible, and it is possible to build the samples using their VS project file after building the main libs with nmake.</p>
+
+<h2>Install the pre-built libsndfile:</h2>
+
+    <ol>
+      <li>Unzip to C:\</li>
+      <li>In a command prompt:
+        <ol type="a">
+          <li>cd \libsndfile-1_0_17</li>
+          <li>vcvars32</li>
+          <li>lib /machine:i386 /def:libsndfile-1.def</li>
+        </ol>
+      </li>
+      <li>Add <code>SNDFILE=</code>... to the environment</li>
+    </ol>
+
+<h2>Set up a VS project based on Makefile.vc:</h2>
+
+    <ol>
+      <li>New -&gt; Project From Existing Code...
+        <ol type="a">
+          <li>Project file location:
+            <ul>
+              <li>Src\SaExe</li>
+            </ul>
+          </li>
+          <li>Project name:
+            <ul>
+              <li>SpeechAnalyzer</li>
+            </ul>
+          </li>
+          <li>Use external build system:
+            <ul>
+              <li>nmake -f Makefile.vc8 all</li>
+              <li>nmake -f Makefile.vc8 clean all</li>
+              <li>nmake -f Makefile.vc8 clean</li>
+              <li>build\SAminimal.exe</li>
+              <li>WIN32 __WXMSW__ _WINDOWS NOPCH _VC80_UPGRADE=0x0600 _DEBUG __WXDEBUG__ _UNICODE UNICODE WXUSINGDLL</li>
+              <li>\src\wxWindows\lib\vc_dll\mswud \src\wxWindows\include</li>
+              <li>_Prefix\SAprefix.h</li>
+            </ul>
+          </li>
+        </ol>
+      </li>
+    </ol>
+
+
