@@ -9,5 +9,5 @@ There has been effort to port Windows version of SA (3.0) to Mac and Linux using
 During effort to adjust Speech Analyzer to use wxWidgets, and run on all of Windows, Mac, and Linux, some documentation was made in 2008:
 
   - [[Building wxSA on Windows]]
-  - [[]]
+  - [[Building wxSA on Linux]]
   - [[]]
