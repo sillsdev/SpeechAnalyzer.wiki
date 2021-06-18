@@ -1,0 +1,27 @@
+== Checking out the code ==
+
+The Subversion repository is at <code><nowiki>http://linux.lsdev.sil.org/svn/SpeechAnalyzer</nowiki></code>. You can check out the trunk as follows:
+
+ $ svn co <nowiki>http://linux.lsdev.sil.org/svn/SpeechAnalyzer/trunk</nowiki> SpeechAnalyzer
+
+It's also possible to set up a local [http://git-scm.com/ git] repository which mirrors the main Subversion one. You can create your own local branches and make a series of commits to them. Then, when you're ready, you can push a series of commits back to the trunk. Consult the [http://kernel.org/pub/software/scm/git/docs/git-svn.html git-svn] man page for instructions on how to do this.
+
+Both Subversion and git can be installed using [http://www.macports.org MacPorts]. Although there may already be a copy of Subversion included with Mac OS X, the MacPorts one is usually much more recent.
+
+== Installing necessary packages ==
+
+First, you will need to install the [http://developer.apple.com/technology/tools.html Apple Developer Tools] (which includes the Xcode IDE). These can be downloaded in a disk image from Apple's [http://developer.apple.com/mac/ Mac Development Center]. You will need to register for a free account first. Try to stay updated to the latest version whenever possible.
+
+Beyond this, SA needs wx libraries and headers. It's relatively simple to build these from source, and by using Subversion to obtain the source it's simple to keep upgrading to the latest version without downloading large amounts of data. For instructions, see [[Building wx from source]].
+
+SA also uses the sndfile library, which can be installed using MacPorts. The package name is <code>libsndfile</code>.
+
+SA will soon be using the RtAudio library, but this doesn't have a MacPorts package and so must be [[Building RtAudio from source|built from source]].
+
+== Building ==
+
+There is no configure step, so running <code>make</code> is all that needs to be done. The application can then be launched by opening <code>SAminimal.app</code> in the Finder or by executing <code>Saminimal.app/Contents/MacOS/SAminimal</code> in Terminal.
+
+It's also possible to set up an Xcode project that uses the Makefile to build, and which allows source-level debugging from within Xcode.
+
+
