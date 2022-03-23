@@ -1,6 +1,6 @@
 SpeechAnalyzer wiki
 
-SpeedAnalyzer <http://www.sil.org/computing/sa/> is an SIL software product that allows acoustic analysis of speech and music to be carried out on a desktop or laptop computer. It assists with phonetics, phonology and ethnomusicology.
+[SpeechAnalyzer](https://software.sil.org/speech-analyzer/) is an SIL software product that allows acoustic analysis of speech and music to be carried out on a desktop or laptop computer. It assists with phonetics, phonology and ethnomusicology.
 
 # wxSA
 
